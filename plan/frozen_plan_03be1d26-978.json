@@ -1,0 +1,97 @@
+{
+ "run_id": "03be1d26-978",
+ "note": "Analysis plan of run 03be1d26-978 (hash 7acd043a24fb9c76, frozen 2026-12-04), exported unchanged from the project record. Only the plan itself is included; internal dataset-search logs are omitted.",
+ "plan": {
+  "objective": "To rigorously test whether the proposed 1D-CNN-BiLSTM maintains statistically significant performance advantages (in macro-F1, balanced accuracy, and MCC) over baseline models (Random Forest, SVM, EEGNet, and classical baselines) in temporal EEG eye-state classification once data leakage is systematically eliminated via subject-level GroupKFold and contiguous block partitioning across seeds 42, 52, and 62.",
+  "data": "Primary dataset: PhysioNet EEGMMIDB v1.0.0 mirror (raei/Schalk-2009-EEGMotorMovementImagery on Hugging Face, 64-channel EEG sampled at 160 Hz) using S001-S109 baseline runs R01 (eye-open, label 0) and R02 (eye-closed, label 1) verified with SHA256SUMS.txt. Replication dataset: UCI/Kaggle single-subject continuous EEG Eye State dataset partitioned by contiguous temporal blocks.",
+  "metrics": [
+   "macro-F1",
+   "balanced accuracy",
+   "Matthews Correlation Coefficient (MCC)"
+  ],
+  "baselines": [
+   "Random Forest",
+   "Support Vector Machine (SVM)",
+   "EEGNet",
+   "Alpha band-power with Linear Discriminant Analysis (LDA) / Logistic Regression",
+   "Stratified-random baseline",
+   "Majority class baseline"
+  ],
+  "steps": [
+   "Verify raw data integrity using SHA256SUMS.txt for S001-S109 runs R01 and R02, loading raw signals via MNE/pyedflib.",
+   "Formulate input window segments under strictly defined windowing rules and strictly intra-fold z-score normalization calculated solely on training folds.",
+   "Implement subject-independent GroupKFold cross-validation on the primary multi-subject benchmark (ensuring disjoint subjects between training and test folds) and contiguous time-block validation for the single-recording replication dataset.",
+   "Conduct fair hyperparameter tuning for all baseline models and the proposed 1D-CNN-BiLSTM using nested inner folds strictly without test-set exposure, matching tuning compute budgets across models.",
+   "Evaluate all models across seeds 42, 52, and 62 across the experimental windowing and leakage conditions: (a) random partitioning without overlap, (b) contiguous block with and without purge buffer, (c) contiguous block with 50% overlap, and (d) random partitioning with 50% overlap.",
+   "Compute macro-F1, balanced accuracy, and MCC aggregations per subject/fold, followed by effect size estimations (r = Z / sqrt(N)) and 95% bootstrap confidence intervals.",
+   "Execute pre-registered hypothesis tests: two-sided Wilcoxon signed-rank test on paired subject-level scores with Holm step-down correction, paired bootstrap difference CIs (5,000 resamples), and corrected resampled t-tests across folds."
+  ],
+  "threats": [
+   "Inter-subject physiological variability across S001-S109 leading to higher variance in subject-independent GroupKFold generalization compared to within-session splits.",
+   "Substantial drop in nominal metric scores when transitioning from random 50% overlapping splits to contiguous leakage-controlled splits, risking loss of statistical significance against competitive shallow baselines.",
+   "Border effects and temporal auto-correlation near window boundaries if contiguous block partitions lack sufficient purge buffers.",
+   "Hardware and numerical non-determinism across runs, mitigated by strict random seed fixing at 42, 52, and 62."
+  ],
+  "tests": [
+   {
+    "name": "Paired Wilcoxon signed-rank test with Holm step-down adjustment",
+    "compares": "Subject-level generalization scores (macro-F1, balanced accuracy) of 1D-CNN-BiLSTM against each baseline (Random Forest, SVM, EEGNet) across disjoint subject folds.",
+    "why": "Cross-subject fold evaluations are inherently paired on independent subjects, avoiding parametric normality assumptions and preventing inflated type I errors across multiple pairwise comparisons."
+   },
+   {
+    "name": "Paired percentile bootstrap confidence intervals (95%, 5000 resamples)",
+    "compares": "Mean metric difference (Delta macro-F1, Delta balanced accuracy, Delta MCC) between 1D-CNN-BiLSTM and primary baselines (Random Forest, SVM).",
+    "why": "Provides a non-parametric interval estimate of effect size to verify whether the performance gain is practically meaningful and strictly bounds away from zero."
+   },
+   {
+    "name": "Nadeau-Bengio corrected resampled t-test",
+    "compares": "Fold-level F1-scores between 1D-CNN-BiLSTM and baseline architectures across cross-validation runs and seeds (42, 52, 62).",
+    "why": "Standard paired t-tests severely underestimate variance due to overlapping training sets across CV folds; the Nadeau-Bengio correction adjusts the effective degrees of freedom."
+   }
+  ],
+  "seeds": [
+   42,
+   52,
+   62
+  ],
+  "figures": [
+   {
+    "name": "fig1_leakage_inflation_ablation",
+    "shows": "Dot plot with 95% bootstrap confidence intervals comparing model macro-F1 scores across four data partitioning configurations: random without overlap, contiguous block with/without purge, contiguous b",
+    "data": "Macro-F1 scores across all evaluation models and seeds (42, 52, 62) categorized by data partition and leakage scheme."
+   },
+   {
+    "name": "fig2_model_performance_comparison",
+    "shows": "Horizontal bar chart of primary metric scores (balanced accuracy, macro-F1, MCC) for 1D-CNN-BiLSTM versus all baselines under strictly leakage-free GroupKFold, with individual fold dots and error bars",
+    "data": "Paired subject-level evaluation metrics for all 6 models obtained under zero-leakage subject-independent GroupKFold."
+   },
+   {
+    "name": "fig3_confusion_matrices_controlled",
+    "shows": "Normalized 2x2 confusion matrices (recall percentages and absolute window counts) for 1D-CNN-BiLSTM, EEGNet, and Random Forest under the leakage-controlled evaluation protocol.",
+    "data": "Aggregated out-of-fold true eye-state labels versus predicted eye-state labels across all test subjects."
+   }
+  ],
+  "datasetQueries": [
+   "PhysioNet EEG motor movement imagery dataset eye state baseline EDF",
+   "UCI EEG eye state continuous time series dataset"
+  ],
+  "source": "public",
+  "variants": [
+   {
+    "name": "Contiguous Non-Overlapping",
+    "change": "Raw EEG streams segmented into contiguous windows without mutual temporal overlap (0% overlap) and zero temporal proximity between train and test boundaries."
+   },
+   {
+    "name": "Contiguous Overlapping with Purge Buffer",
+    "change": "Raw EEG segmented with 50% overlapping windows within blocks, but strictly separating train and test blocks with a temporal purge buffer exceeding the window length."
+   },
+   {
+    "name": "Contiguous Overlapping Unpurged",
+    "change": "Raw EEG segmented with 50% overlapping windows within contiguous blocks without an explicit temporal purge buffer at fold boundaries."
+   }
+  ],
+  "primary": "Contiguous Non-Overlapping",
+  "frozen": "2026-12-04",
+  "hash": "7acd043a24fb9c76"
+ }
+}

@@ -1,0 +1,36 @@
+# Subject-wise evaluation of EEG eye-state classifiers (PhysioNet EEGMMIDB)
+
+Code, analysis plan and result files for the manuscript "Subject-wise evaluation of eye-state classifiers on 109 subjects of the PhysioNet EEG Motor Movement/Imagery baseline runs" (F. Effendy, Universitas Airlangga).
+
+## Data
+
+Baseline runs R01 (eyes open, label 0) and R02 (eyes closed, label 1) of S001 to S109 from the PhysioNet EEG Motor Movement/Imagery Dataset v1.0.0 (https://physionet.org/content/eegmmidb/1.0.0/), read from the Hugging Face mirror `raei/Schalk-2009-EEGMotorMovementImagery` at revision `d9c07d0d851e84e2818703e27b4df9ffcece63e2`. No EEG data are stored here. `results/main/SHA256SUMS.txt` lists the SHA-256 of all 218 files; `results/data_check.json` shows that every hash matches the checksum list published by PhysioNet.
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `plan/` | Analysis plan fixed before the experiment (hash 7acd043a24fb9c76) |
+| `code/run_experiment.py` | Main experiment: partitions A to D, seven models, seeds 42, 52, 62 |
+| `code/analyze.py` | Statistics, tables and Figures 2 to 5 from the result files |
+| `code/fig1_protocol.py` | Figure 1 |
+| `code/data_check.py` | Header, length, zero and checksum check of the 218 files |
+| `code/sensitivity.py` | Additional analyses (filtering, channel subsets, window length, time blocks, Riemannian baseline) |
+| `environment/` | Pinned package lists (Python 3.12, CPU) |
+| `workflows/` | The job definitions used to run the code (Docker `python:3.12-slim`) |
+| `results/main/` | Per-run JSON results, logs and `numbers.json` (numbers of Tables I to IV) |
+| `results/sensitivity/` | Additional analyses of Table V (seed 42; Riemannian baseline three seeds) |
+
+## Reproduce
+
+```
+pip install -r environment/requirements_main.txt
+python code/run_experiment.py DATA_DIR results/main
+python code/analyze.py results/main OUT_DIR
+```
+
+`DATA_DIR` holds `S001/S001R01.edf` and so on. The full run took about 10 h on 28 CPU cores.
+
+## License
+
+Code under the MIT License (see `LICENSE`). The EEG data remain under the PhysioNet license (ODC-By 1.0).

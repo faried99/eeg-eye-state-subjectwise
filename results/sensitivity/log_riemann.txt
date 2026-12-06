@@ -1,0 +1,7 @@
+riemann subjects 109 windows 13293 channels 64
+riemann    subject-wise   Riemann TS + LR    seed 42  mF1 0.7389  (1539 s)
+riemann    subject-wise   Riemann TS + LR    seed 52  mF1 0.7414  (3003 s)
+riemann    subject-wise   Riemann TS + LR    seed 62  mF1 0.7355  (4466 s)
+riemann    random window  Riemann TS + LR    seed 42  mF1 0.8641  (5840 s)
+riemann    random window  Riemann TS + LR    seed 52  mF1 0.8617  (7166 s)
+riemann    random window  Riemann TS + LR    seed 62  mF1 0.8646  (8334 s)

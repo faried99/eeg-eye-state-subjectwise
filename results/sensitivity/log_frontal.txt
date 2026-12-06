@@ -1,0 +1,9 @@
+frontal subjects 109 windows 13293 channels 17
+frontal    subject-wise   1D-CNN-BiLSTM      seed 42  mF1 0.7655  (1527 s)
+[W1205 07:20:00.868718403 NNPACK.cpp:61] Could not initialize NNPACK! Reason: Unsupported hardware.
+frontal    subject-wise   EEGNet             seed 42  mF1 0.7798  (3705 s)
+frontal    subject-wise   Random Forest      seed 42  mF1 0.6893  (3732 s)
+frontal    subject-wise   SVM                seed 42  mF1 0.6964  (4089 s)
+frontal    subject-wise   LDA                seed 42  mF1 0.6071  (4089 s)
+frontal    subject-wise   Majority           seed 42  mF1 0.3334  (4089 s)
+frontal    subject-wise   Stratified random  seed 42  mF1 0.5089  (4089 s)

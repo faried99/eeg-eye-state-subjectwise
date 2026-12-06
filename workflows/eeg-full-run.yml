@@ -1,0 +1,56 @@
+name: EEG full-cohort run (HFPC-001)
+# One-off run of eegexp/run_experiment.py on all 109 subjects (frozen plan 7acd043a24fb9c76) on the owner's own runner.
+# Results (JSON only, no raw EEG) are committed back to this branch under eegexp/results/. No secrets used.
+on:
+  push:
+    branches: [claude/eeg-data-fetch]
+    paths: ['.github/workflows/eeg-full-run.yml', 'eegexp/run_experiment.py']
+permissions:
+  contents: write
+concurrency: eeg-full-run
+jobs:
+  run:
+    runs-on: [self-hosted, heal-cpu]
+    container:
+      image: python:3.12-slim
+      options: --cpus=28 --memory=48g
+    timeout-minutes: 600
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq git > /dev/null
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Packages (pinned)
+        run: |
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu
+          pip install -q numpy==2.1.3 scipy==1.14.1 scikit-learn==1.5.2 mne==1.8.0 huggingface_hub==0.26.2
+          pip freeze > eegexp/freeze.txt
+      - name: Data (pinned Hugging Face mirror of PhysioNet EEGMMIDB, R01/R02)
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, shutil
+          from huggingface_hub import hf_hub_download
+          repo, rev = "raei/Schalk-2009-EEGMotorMovementImagery", "d9c07d0d851e84e2818703e27b4df9ffcece63e2"
+          os.makedirs("/data", exist_ok=True); lines = []
+          for s in range(1, 110):
+              for r in ("R01", "R02"):
+                  f = "S%03d/S%03d%s.edf" % (s, s, r)
+                  p = hf_hub_download(repo, f, repo_type="dataset", revision=rev)
+                  os.makedirs("/data/S%03d" % s, exist_ok=True); shutil.copy(p, "/data/" + f)
+                  lines.append("%s  %s" % (hashlib.sha256(open(p, "rb").read()).hexdigest(), f))
+          os.makedirs("eegexp/results", exist_ok=True)
+          open("eegexp/results/SHA256SUMS.txt", "w").write("\n".join(lines) + "\n")
+          PY
+      - name: Smoke (6 subjects, 1 seed)
+        run: THREADS=8 python3 -I eegexp/run_experiment.py /data /tmp/smoke --subjects 6 --seeds 42 --variants "Subject-wise, non-overlapping"
+      - name: Complete missing runs (resume; finished model-seed pairs are skipped)
+        run: |
+          cd eegexp
+          THREADS=6 python3 -I run_experiment.py /data results --variants "Subject-wise, 50% overlap" >> results/log_2.txt 2>&1 &
+          THREADS=22 python3 -I run_experiment.py /data results --variants "Random, 50% overlap" >> results/log_4.txt 2>&1 &
+          wait
+          tail -n 20 results/log_2.txt results/log_4.txt
+      - name: Commit results
+        if: always()
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eegexp/results eegexp/freeze.txt && git commit -qm "EEG full-cohort results [skip ci]" && git push origin HEAD:claude/eeg-data-fetch || echo "nothing to push"

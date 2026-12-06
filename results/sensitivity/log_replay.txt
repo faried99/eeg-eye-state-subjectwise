@@ -1,0 +1,9 @@
+replay subjects 109 windows 13293 channels 64
+replay     subject-wise   1D-CNN-BiLSTM      seed 42  mF1 0.7921  (1702 s)
+[W1205 07:22:58.306064447 NNPACK.cpp:61] Could not initialize NNPACK! Reason: Unsupported hardware.
+replay     subject-wise   EEGNet             seed 42  mF1 0.7932  (7767 s)
+replay     subject-wise   Random Forest      seed 42  mF1 0.7421  (7813 s)
+replay     subject-wise   SVM                seed 42  mF1 0.7423  (8891 s)
+replay     subject-wise   LDA                seed 42  mF1 0.7179  (8892 s)
+replay     subject-wise   Majority           seed 42  mF1 0.3334  (8892 s)
+replay     subject-wise   Stratified random  seed 42  mF1 0.5089  (8892 s)

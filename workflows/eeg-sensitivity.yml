@@ -1,0 +1,66 @@
+name: EEG sensitivity analyses (HFPC-001)
+# Data check and post-review sensitivity analyses (eegexp/data_check.py, eegexp/sensitivity.py) on the owner's own runner.
+# Added after the pre-specified plan; reported as additional analyses.
+# Results (JSON only, no raw EEG) are committed back to this branch to branch claude/eeg-sensitivity under eegexp/sensitivity_results/. No secrets used.
+on:
+  push:
+    branches: [claude/eeg-sensitivity]
+    paths: ['.github/workflows/eeg-sensitivity.yml', 'eegexp/sensitivity.py', 'eegexp/data_check.py']
+permissions:
+  contents: write
+concurrency: eeg-full-run
+jobs:
+  run:
+    runs-on: [self-hosted, heal-cpu]
+    container:
+      image: python:3.12-slim
+      options: --cpus=28 --memory=48g
+    timeout-minutes: 600
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq git > /dev/null
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Packages (pinned)
+        run: |
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu
+          pip install -q numpy==2.1.3 scipy==1.14.1 scikit-learn==1.5.2 mne==1.8.0 huggingface_hub==0.26.2 pyriemann==0.6
+          pip freeze > eegexp/freeze_sensitivity.txt
+      - name: Data (pinned Hugging Face mirror of PhysioNet EEGMMIDB, R01/R02)
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, shutil
+          from huggingface_hub import hf_hub_download
+          repo, rev = "raei/Schalk-2009-EEGMotorMovementImagery", "d9c07d0d851e84e2818703e27b4df9ffcece63e2"
+          os.makedirs("/data", exist_ok=True); lines = []
+          for s in range(1, 110):
+              for r in ("R01", "R02"):
+                  f = "S%03d/S%03d%s.edf" % (s, s, r)
+                  p = hf_hub_download(repo, f, repo_type="dataset", revision=rev)
+                  os.makedirs("/data/S%03d" % s, exist_ok=True); shutil.copy(p, "/data/" + f)
+                  lines.append("%s  %s" % (hashlib.sha256(open(p, "rb").read()).hexdigest(), f))
+          
+          open("/tmp/SHA256SUMS_run.txt", "w").write("\n".join(lines) + "\n")
+          PY
+      - name: Data check (header, length, zeros; PhysioNet checksums if reachable)
+        run: |
+          mkdir -p eegexp/sensitivity_results
+          apt-get install -y -qq curl > /dev/null || true
+          curl -fsS -m 60 -o /tmp/physionet_SHA256SUMS.txt https://physionet.org/files/eegmmidb/1.0.0/SHA256SUMS.txt || echo "PhysioNet checksum list not reachable"
+          python3 -I eegexp/data_check.py /data eegexp/sensitivity_results/data_check.json /tmp/physionet_SHA256SUMS.txt
+      - name: Smoke (6 subjects)
+        run: |
+          THREADS=4 python3 -I eegexp/sensitivity.py /data /tmp/smoke timeblock --subjects 6 --models LDA Majority
+          THREADS=4 python3 -I eegexp/sensitivity.py /data /tmp/smoke riemann --subjects 6 --seeds 42
+      - name: Sensitivity analyses (8 in parallel, 3 threads each)
+        run: |
+          cd eegexp
+          for an in replay bandpass posterior frontal win2 win4 timeblock riemann; do
+            THREADS=3 python3 -I sensitivity.py /data sensitivity_results $an > sensitivity_results/log_$an.txt 2>&1 &
+          done
+          wait
+          tail -n 12 sensitivity_results/log_*.txt
+      - name: Commit results
+        if: always()
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eegexp/sensitivity_results eegexp/freeze_sensitivity.txt && git commit -qm "EEG sensitivity results [skip ci]" && git push origin HEAD:claude/eeg-sensitivity || echo "nothing to push"
