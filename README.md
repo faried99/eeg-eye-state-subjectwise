@@ -14,6 +14,7 @@ Baseline runs R01 (eyes open, label 0) and R02 (eyes closed, label 1) of S001 to
 | `code/run_experiment.py` | Main experiment: partitions A to D, seven models, seeds 42, 52, 62 |
 | `code/analyze.py` | Statistics, tables and Figures 2 to 5 from the result files (manuscript Fig. 2 = `fig5_paired_differences`, Fig. 3 = `fig3_per_subject`, Fig. 4 = `fig4_confusion`, Fig. 5 = `fig2_partition_inflation`) |
 | `code/fig1_protocol.py` | Figure 1 (black and white) |
+| `code/partition_tests.py` | Exploratory, added after the plan: per-subject bootstrap intervals for the differences between partitions (`results/main/partition_tests.json`) |
 | `code/data_check.py` | Header, length, zero and checksum check of the 218 files |
 | `code/sensitivity.py` | Additional analyses (filtering, channel subsets, window length, time blocks, Riemannian baseline) |
 | `environment/` | Pinned package lists (Python 3.12, CPU) |
