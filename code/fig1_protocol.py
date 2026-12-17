@@ -31,5 +31,34 @@ box(136, 3, 41, 40, "Evaluation", "seeds 42, 52, 62\npooled out-of-fold macro-F1
 for x in (42, 87, 132):
     arrow(x, TOP + H / 2, x + 4, TOP + H / 2)
 arrow(111.5, TOP, 111.5, 43); arrow(156.5, TOP, 156.5, 43); arrow(132, 23, 136, 23)
+
+# Lower left: which windows of three example subjects are tested under each partition (grey = test, white = training)
+ax.add_patch(Rectangle((1, 3), 86, 40, fc="white", ec="black", lw=0.6))
+ax.text(4, 41.0, "Test windows in one fold (3 subjects shown)", ha="left", va="top", fontweight="bold")
+ax.add_patch(Rectangle((62, 37.9), 2.6, 1.8, fc="0.45", ec="black", lw=0.3)); ax.text(65.3, 38.8, "test", va="center")
+ax.add_patch(Rectangle((72, 37.9), 2.6, 1.8, fc="white", ec="black", lw=0.3)); ax.text(75.3, 38.8, "training", va="center")
+WW, WH = 3.0, 2.2
+
+
+def recording(x0, y0, test, overlap):
+    """Six non-overlapping windows, or eleven 50%-overlapping windows drawn in two staggered tiers."""
+    if not overlap:
+        for k in range(6):
+            ax.add_patch(Rectangle((x0 + k * WW, y0 + 1.2), WW, WH, fc="0.45" if k in test else "white", ec="black", lw=0.3))
+    else:
+        for k in range(11):
+            tier = k % 2; xx = x0 + k * WW / 2; yy = y0 + (2.4 if tier == 0 else 0)
+            ax.add_patch(Rectangle((xx, yy), WW, WH, fc="0.45" if k in test else "white", ec="black", lw=0.3))
+
+
+ROWS = [("A", False, [set(), set(), set(range(6))]), ("B", True, [set(), set(), set(range(11))]),
+        ("C", False, [{1, 4}, {2}, {0, 5}]), ("D", True, [{3, 8}, {5}, {0, 9}])]
+for r, (lab, ov, tests) in enumerate(ROWS):
+    y0 = 26.4 - r * 7.4
+    ax.text(4, y0 + 2.3, lab, va="center", fontweight="bold")
+    for s, t in enumerate(tests):
+        x0 = 14 + s * 24
+        if r == 0: ax.text(x0 + 9, 33.6, "subject %d" % (s + 1), ha="center", va="center")
+        recording(x0, y0, t, ov)
 os.makedirs(sys.argv[2], exist_ok=True)
 fig.savefig(os.path.join(sys.argv[2], "fig1_protocol.pdf")); fig.savefig(os.path.join(sys.argv[2], "fig1_protocol.png"), dpi=600)
