@@ -1,0 +1,4 @@
+ablation Random, 50% overlap subjects 109
+ablation  D 1D-CNN         seed 42  mF1 0.9164  (2833 s)
+ablation  D 1D-CNN         seed 52  mF1 0.9215  (5805 s)
+ablation  D 1D-CNN         seed 62  mF1 0.9178  (8454 s)

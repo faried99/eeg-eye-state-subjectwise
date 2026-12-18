@@ -129,8 +129,8 @@ def main(rdir, out):
     ax.set_ylabel("Macro-F1 (pooled out-of-fold)"); ax.set_xlim(-0.5, 3.5); ax.legend(ncol=6, loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=False)
     fig.savefig(os.path.join(out, "fig2_partition_inflation.pdf")); fig.savefig(os.path.join(out, "fig2_partition_inflation.png"), dpi=600); plt.close(fig)
 
-    # Figure 3: per-subject macro-F1 under the primary protocol
-    fig, ax = plt.subplots(figsize=(178 / 25.4, 62 / 25.4), layout="constrained")
+    # Figure 3: per-subject macro-F1, (a) five models under the primary protocol, (b) three models under the four partitions
+    fig, (ax, bx) = plt.subplots(2, 1, figsize=(178 / 25.4, 118 / 25.4), layout="constrained")
     data = [subj_matrix(P, m)[1] for m in LEARNED]
     ax.boxplot(data, widths=0.5, showfliers=False, medianprops={"color": "black"})
     rng = np.random.RandomState(0)
@@ -138,6 +138,22 @@ def main(rdir, out):
         ax.scatter(i + 1 + rng.uniform(-0.18, 0.18, len(d)), d, s=5, color=OI[m], marker=MK[m], alpha=0.6, linewidths=0.4)
     ax.axhline(0.5, color="#777777", ls="--", lw=0.8); ax.text(5.45, 0.5, "chance-level\nmacro-F1 for a\nbalanced guess", fontsize=6, va="center")
     ax.set_xticks(range(1, 6)); ax.set_xticklabels(LEARNED); ax.set_ylabel("Per-subject macro-F1 (mean of 3 seeds)"); ax.set_xlim(0.4, 6.3)
+    ax.set_title("(a) Partition A, five learning models", loc="left")
+    three = ["1D-CNN-BiLSTM", "EEGNet", "SVM"]; w = 0.25
+    for j, m in enumerate(three):
+        pos = [i + (j - 1) * w for i in range(4)]
+        bp = bx.boxplot([subj_matrix(V[vn], m)[1] for vn in ORDER], positions=pos, widths=w * 0.85, showfliers=False,
+                        patch_artist=True, medianprops={"color": "black"})
+        for b in bp["boxes"]: b.set(facecolor="white", edgecolor=OI[m], linewidth=1.0)
+        for k in ("whiskers", "caps"):
+            for ln in bp[k]: ln.set(color=OI[m], linewidth=0.8)
+        bx.plot([], [], color=OI[m], lw=1.2, label=m)
+    bx.axvspan(-0.5, 1.5, color="#f2f2f2", zorder=-1)
+    bx.axhline(0.5, color="#777777", ls="--", lw=0.8)
+    bx.set_xticks(range(4)); bx.set_xticklabels(["A. " + ORDER[0].replace(", ", ",\n"), "B. " + ORDER[1].replace(", ", ",\n"),
+                                                 "C. " + ORDER[2].replace(", ", ",\n"), "D. " + ORDER[3].replace(", ", ",\n")])
+    bx.set_xlim(-0.5, 3.5); bx.set_ylabel("Per-subject macro-F1 (mean of 3 seeds)")
+    bx.set_title("(b) Three models under the four partitions", loc="left"); bx.legend(ncol=3, loc="lower right", frameon=False)
     fig.savefig(os.path.join(out, "fig3_per_subject.pdf")); fig.savefig(os.path.join(out, "fig3_per_subject.png"), dpi=600); plt.close(fig)
 
     # Figure 4: confusion matrices (primary, summed over seeds), counts and row percentages
