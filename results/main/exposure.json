@@ -1,0 +1,140 @@
+{
+ "A": {
+  "42": {
+   "n_windows": 13293,
+   "shared_windows": 0,
+   "shared_window_rate": 0.0,
+   "sample_exposure_rate": 0.0,
+   "fully_exposed_windows": 0
+  },
+  "52": {
+   "n_windows": 13293,
+   "shared_windows": 0,
+   "shared_window_rate": 0.0,
+   "sample_exposure_rate": 0.0,
+   "fully_exposed_windows": 0
+  },
+  "62": {
+   "n_windows": 13293,
+   "shared_windows": 0,
+   "shared_window_rate": 0.0,
+   "sample_exposure_rate": 0.0,
+   "fully_exposed_windows": 0
+  }
+ },
+ "B": {
+  "42": {
+   "n_windows": 26368,
+   "shared_windows": 0,
+   "shared_window_rate": 0.0,
+   "sample_exposure_rate": 0.0,
+   "fully_exposed_windows": 0
+  },
+  "52": {
+   "n_windows": 26368,
+   "shared_windows": 0,
+   "shared_window_rate": 0.0,
+   "sample_exposure_rate": 0.0,
+   "fully_exposed_windows": 0
+  },
+  "62": {
+   "n_windows": 26368,
+   "shared_windows": 0,
+   "shared_window_rate": 0.0,
+   "sample_exposure_rate": 0.0,
+   "fully_exposed_windows": 0
+  }
+ },
+ "C": {
+  "42": {
+   "n_windows": 13293,
+   "shared_windows": 0,
+   "shared_window_rate": 0.0,
+   "sample_exposure_rate": 0.0,
+   "fully_exposed_windows": 0
+  },
+  "52": {
+   "n_windows": 13293,
+   "shared_windows": 0,
+   "shared_window_rate": 0.0,
+   "sample_exposure_rate": 0.0,
+   "fully_exposed_windows": 0
+  },
+  "62": {
+   "n_windows": 13293,
+   "shared_windows": 0,
+   "shared_window_rate": 0.0,
+   "sample_exposure_rate": 0.0,
+   "fully_exposed_windows": 0
+  }
+ },
+ "D": {
+  "42": {
+   "n_windows": 26368,
+   "shared_windows": 26060,
+   "shared_window_rate": 0.9883191747572816,
+   "sample_exposure_rate": 0.8929004854368932,
+   "fully_exposed_windows": 21028
+  },
+  "52": {
+   "n_windows": 26368,
+   "shared_windows": 26038,
+   "shared_window_rate": 0.9874848300970874,
+   "sample_exposure_rate": 0.8918006674757282,
+   "fully_exposed_windows": 20992
+  },
+  "62": {
+   "n_windows": 26368,
+   "shared_windows": 26101,
+   "shared_window_rate": 0.9898740898058253,
+   "sample_exposure_rate": 0.8961620145631068,
+   "fully_exposed_windows": 21159
+  }
+ },
+ "B'": {
+  "42": {
+   "n_windows": 13293,
+   "shared_windows": 0,
+   "shared_window_rate": 0.0,
+   "sample_exposure_rate": 0.0,
+   "fully_exposed_windows": 0
+  },
+  "52": {
+   "n_windows": 13293,
+   "shared_windows": 0,
+   "shared_window_rate": 0.0,
+   "sample_exposure_rate": 0.0,
+   "fully_exposed_windows": 0
+  },
+  "62": {
+   "n_windows": 13293,
+   "shared_windows": 0,
+   "shared_window_rate": 0.0,
+   "sample_exposure_rate": 0.0,
+   "fully_exposed_windows": 0
+  }
+ },
+ "D'": {
+  "42": {
+   "n_windows": 13293,
+   "shared_windows": 9162,
+   "shared_window_rate": 0.6892349356804333,
+   "sample_exposure_rate": 0.4414353419092756,
+   "fully_exposed_windows": 2574
+  },
+  "52": {
+   "n_windows": 13293,
+   "shared_windows": 9271,
+   "shared_window_rate": 0.6974347400887685,
+   "sample_exposure_rate": 0.4487324155570601,
+   "fully_exposed_windows": 2659
+  },
+  "62": {
+   "n_windows": 13293,
+   "shared_windows": 9236,
+   "shared_window_rate": 0.6948017753704957,
+   "sample_exposure_rate": 0.4444444444444444,
+   "fully_exposed_windows": 2580
+  }
+ }
+}
