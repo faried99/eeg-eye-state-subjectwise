@@ -1,0 +1,64 @@
+name: EEG revision runs (HFPC-001)
+# Runs for the JNM revision (eegexp/revision_runs.py) on the owner's own runner: partitions B and D with the overlapping
+# windows thinned to the size of the non-overlapping set, and a 1D-CNN without the BiLSTM under partitions A and D.
+# Added after the pre-specified plan; reported as additional analyses.
+# Results (JSON only, no raw EEG) are committed back to branch claude/eeg-revision under eegexp/revision_results/. No secrets used.
+on:
+  push:
+    branches: [claude/eeg-revision]
+    paths: ['.github/workflows/eeg-revision.yml', 'eegexp/revision_runs.py']
+permissions:
+  contents: write
+concurrency: eeg-full-run
+jobs:
+  run:
+    runs-on: [self-hosted, heal-cpu]
+    container:
+      image: python:3.12-slim
+      options: --cpus=28 --memory=48g
+    timeout-minutes: 600
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq git > /dev/null
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Packages (pinned)
+        run: |
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu
+          pip install -q numpy==2.1.3 scipy==1.14.1 scikit-learn==1.5.2 mne==1.8.0 huggingface_hub==0.26.2 pyriemann==0.6
+          pip freeze > eegexp/freeze_revision.txt
+      - name: Data (pinned Hugging Face mirror of PhysioNet EEGMMIDB, R01/R02)
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, shutil
+          from huggingface_hub import hf_hub_download
+          repo, rev = "raei/Schalk-2009-EEGMotorMovementImagery", "d9c07d0d851e84e2818703e27b4df9ffcece63e2"
+          os.makedirs("/data", exist_ok=True); lines = []
+          for s in range(1, 110):
+              for r in ("R01", "R02"):
+                  f = "S%03d/S%03d%s.edf" % (s, s, r)
+                  p = hf_hub_download(repo, f, repo_type="dataset", revision=rev)
+                  os.makedirs("/data/S%03d" % s, exist_ok=True); shutil.copy(p, "/data/" + f)
+                  lines.append("%s  %s" % (hashlib.sha256(open(p, "rb").read()).hexdigest(), f))
+          
+          open("/tmp/SHA256SUMS_run.txt", "w").write("\n".join(lines) + "\n")
+          PY
+      - name: Smoke (6 subjects)
+        run: |
+          THREADS=4 python3 -I eegexp/revision_runs.py /data /tmp/smoke equal --partition D --subjects 6 --seeds 42 --models LDA
+          THREADS=4 python3 -I eegexp/revision_runs.py /data /tmp/smoke ablation --partition A --subjects 6 --seeds 42
+      - name: Revision runs (8 in parallel, 3 threads each)
+        run: |
+          cd eegexp; mkdir -p revision_results
+          for p in B D; do for s in 42 52 62; do
+            THREADS=3 python3 -I revision_runs.py /data revision_results/equal_${p}_${s} equal --partition $p --seeds $s > revision_results/log_equal_${p}_${s}.txt 2>&1 &
+          done; done
+          for p in A D; do
+            THREADS=3 python3 -I revision_runs.py /data revision_results/ablation_${p} ablation --partition $p > revision_results/log_ablation_${p}.txt 2>&1 &
+          done
+          wait
+          tail -n 8 revision_results/log_*.txt
+      - name: Commit results
+        if: always()
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eegexp/revision_results eegexp/freeze_revision.txt && git commit -qm "EEG revision results [skip ci]" && git push origin HEAD:claude/eeg-revision || echo "nothing to push"
