@@ -1,0 +1,67 @@
+equal Random, 50% overlap subjects 109
+equal     D 1D-CNN-BiLSTM  seed 62  mF1 0.8889  (2174 s)
+[W1218 01:12:16.128401131 NNPACK.cpp:61] Could not initialize NNPACK! Reason: Unsupported hardware.
+equal     D EEGNet         seed 62  mF1 0.8522  (8558 s)
+equal     D Random Forest  seed 62  mF1 0.8037  (8594 s)
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/sklearn/model_selection/_split.py:848: UserWarning: The groups parameter is ignored by StratifiedKFold
+  warnings.warn(
+equal     D SVM            seed 62  mF1 0.8575  (9779 s)
+equal     D LDA            seed 62  mF1 0.7313  (9780 s)

@@ -1,0 +1,4 @@
+ablation Subject-wise, non-overlapping subjects 109
+ablation  A 1D-CNN         seed 42  mF1 0.7810  (736 s)
+ablation  A 1D-CNN         seed 52  mF1 0.7860  (1416 s)
+ablation  A 1D-CNN         seed 62  mF1 0.7876  (2255 s)

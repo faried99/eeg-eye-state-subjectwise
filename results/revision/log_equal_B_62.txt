@@ -1,0 +1,7 @@
+equal Subject-wise, 50% overlap subjects 109
+equal     B 1D-CNN-BiLSTM  seed 62  mF1 0.7739  (1126 s)
+[W1218 00:54:47.130937951 NNPACK.cpp:61] Could not initialize NNPACK! Reason: Unsupported hardware.
+equal     B EEGNet         seed 62  mF1 0.7954  (5849 s)
+equal     B Random Forest  seed 62  mF1 0.7395  (5903 s)
+equal     B SVM            seed 62  mF1 0.7416  (7045 s)
+equal     B LDA            seed 62  mF1 0.7188  (7046 s)
