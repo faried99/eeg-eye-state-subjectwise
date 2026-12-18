@@ -1,6 +1,6 @@
 # Subject-wise evaluation of EEG eye-state classifiers (PhysioNet EEGMMIDB)
 
-Code, analysis plan and result files for the manuscript "Subject-wise evaluation of eye-state classifiers on 109 subjects of the PhysioNet EEG Motor Movement/Imagery baseline runs" (F. Effendy, Universitas Airlangga).
+Code, analysis plan and result files for the manuscript "A partition audit for windowed EEG classifiers: shared-sample counts, subject mixing and window overlap, with eye state as a test case" (F. Effendy, I. Werdiningsih, Taufik, B. Nuqoba, Universitas Airlangga).
 
 ## Data
 
@@ -12,7 +12,7 @@ Baseline runs R01 (eyes open, label 0) and R02 (eyes closed, label 1) of S001 to
 |---|---|
 | `plan/` | Analysis plan fixed before the experiment (hash 7acd043a24fb9c76) |
 | `code/run_experiment.py` | Main experiment: partitions A to D, seven models, seeds 42, 52, 62 |
-| `code/analyze.py` | Statistics, tables and Figures 2 to 5 from the result files (manuscript Fig. 2 = `fig5_paired_differences`, Fig. 3 = `fig3_per_subject`, Fig. 4 = `fig4_confusion`, Fig. 5 = `fig2_partition_inflation`) |
+| `code/analyze.py` | Statistics, tables and Figures 2 to 5 from the result files (manuscript Fig. 2 = `fig2_partition_inflation`, Fig. 3 = `fig3_per_subject`, Fig. 4 = `fig5_paired_differences`, Fig. 5 = `fig4_confusion`) |
 | `code/fig1_protocol.py` | Figure 1 (black and white, drawn at the printed width of 160 mm with 7.5-pt text) |
 | `code/exposure.py` | Audit step 2 from the window identifiers alone: rebuilds the folds of A to D, B' and D' from the recording lengths in `results/data_check.json`, checks them against the stored shared-window counts, and gives the mean share of test-window samples inside training windows (`results/main/exposure.json`; Table 1 and Section 3.7) |
 | `code/partition_tests.py` | Exploratory, added after the plan: per-subject bootstrap intervals for the differences between partitions (`results/main/partition_tests.json`) |

@@ -126,7 +126,7 @@ def main(rdir, out):
     ax.set_xticks(range(4)); ax.set_xticklabels([v.replace(", ", ",\n") for v in ORDER])
     ax.axvspan(-0.5, 1.5, color="#f2f2f2", zorder=-1); ax.text(0.5, 0.995, "subject-disjoint folds", ha="center", va="top", transform=ax.get_xaxis_transform(), fontsize=7)
     ax.text(2.5, 0.995, "windows of one subject on both sides", ha="center", va="top", transform=ax.get_xaxis_transform(), fontsize=7)
-    ax.set_ylabel("Macro-F1 (pooled out-of-fold)"); ax.set_xlim(-0.5, 3.5); ax.legend(ncol=6, loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=False)
+    ax.set_ylabel("Macro-F1 (pooled out-of-fold)"); ax.set_xlim(-0.5, 3.5); ax.set_ylim(top=1.0); ax.legend(ncol=6, loc="lower center", bbox_to_anchor=(0.5, 1.02), frameon=False)
     fig.savefig(os.path.join(out, "fig2_partition_inflation.pdf")); fig.savefig(os.path.join(out, "fig2_partition_inflation.png"), dpi=600); plt.close(fig)
 
     # Figure 3: per-subject macro-F1, (a) five models under the primary protocol, (b) three models under the four partitions
